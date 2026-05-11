@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdul Adnan Portfolio</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --bg-2: #eaf4ff;
+      --surface: #ffffff;
+      --surface-2: #f3f8fd;
+      --text: #1f2937;
+      --muted: #667085;
+      --accent: #0ea5e9;
+      --accent-strong: #0369a1;
+      --border: #d8e2ee;
+      --shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+      --hero-a: #07121f;
+      --hero-b: #0f3054;
+      --hero-c: #0ea5e9;
+      --max: 1180px;
+      --radius: 16px;
+    }
+
+    body.dark-mode {
+      --bg: #08111d;
+      --bg-2: #111b2b;
+      --surface: #162132;
+      --surface-2: #1d2b42;
+      --text: #f4f7fb;
+      --muted: #b9c5d6;
+      --accent: #38bdf8;
+      --accent-strong: #7dd3fc;
+      --border: #2d3b54;
+      --shadow: 0 20px 48px rgba(0, 0, 0, 0.3);
+      --hero-a: #020617;
+      --hero-b: #0f2742;
+      --hero-c: #0369a1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 100%);
+      color: var(--text);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      border-radius: 14px;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--max));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    body.dark-mode .topbar {
+      background: rgba(8, 17, 29, 0.88);
+    }
+
+    .topbar-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 0.8rem 0;
+    }
+
+    .logo {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-strong);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.72rem 1rem;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: 0.25s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(14, 165, 233, 0.24);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .top-button,
+    .hero-button,
+    .project-button,
+    .submit-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .top-button {
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .top-button:hover,
+    .hero-button:hover,
+    .project-button:hover,
+    .submit-button:hover {
+      transform: translateY(-2px);
+    }
+
+    .cv-button,
+    .submit-button,
+    .project-button.primary {
+      background: var(--accent);
+      color: #fff;
+      border: 1px solid var(--accent);
+    }
+
+    .hero {
+      padding: 5.4rem 0 3rem;
+    }
+
+    .hero-box {
+      background: linear-gradient(135deg, var(--hero-a) 0%, var(--hero-b) 56%, var(--hero-c) 100%);
+      color: #fff;
+      border-radius: 28px;
+      padding: 3rem;
+      box-shadow: 0 24px 54px rgba(15, 23, 42, 0.18);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 5vw, 4.6rem);
+      line-height: 1.02;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      max-width: 760px;
+      font-size: 1.06rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-button {
+      padding: 0.95rem 1.25rem;
+    }
+
+    .hero-button.primary {
+      background: #fff;
+      color: #0f172a;
+    }
+
+    .hero-button.secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .section {
+      padding: 2rem 0 4rem;
+      scroll-margin-top: 100px;
+    }
+
+    .section-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 0.65rem;
+      color: var(--accent-strong);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .section h2 {
+      font-size: clamp(1.85rem, 4vw, 2.8rem);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-header p,
+    .featured-card p,
+    .card p,
+    .list-card p,
+    .contact-form p,
+    .contact-panel p,
+    .detail-block p,
+    .detail-block li {
+      color: var(--muted);
+    }
+
+    .featured-card,
+    .card,
+    .list-card,
+    .table-card,
+    .contact-form,
+    .contact-panel,
+    .detail-block,
+    .modal-window {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .featured-card {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1.4rem;
+      padding: 1.5rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .featured-meta {
+      color: var(--accent-strong);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .featured-card h3 {
+      font-size: 1.85rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .card,
+    .list-card,
+    .table-card,
+    .contact-form,
+    .contact-panel {
+      padding: 1.45rem;
+    }
+
+    .card .date {
+      display: inline-block;
+      color: var(--accent-strong);
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+    }
+
+    .card h3,
+    .list-card h3,
+    .contact-form h3,
+    .contact-panel h3 {
+      margin-bottom: 0.7rem;
+    }
+
+    .project-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .project-button {
+      padding: 0.78rem 1rem;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .project-button.secondary {
+      background: transparent;
+    }
+
+    .qa-layout,
+    .skills-layout,
+    .contact-layout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .table-card {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .skill-list,
+    .qa-list,
+    .detail-list {
+      padding-left: 1.1rem;
+    }
+
+    .skill-list li,
+    .qa-list li,
+    .detail-list li {
+      margin-bottom: 0.6rem;
+    }
+
+    .fields {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 0.45rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 0.95rem 1rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.12);
+    }
+
+    .submit-button {
+      border: 0;
+      padding: 0.9rem 1.2rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .contact-card {
+      padding: 1.2rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .contact-card h4 {
+      margin-bottom: 0.45rem;
+      color: var(--accent-strong);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .socials {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      margin-top: 0.3rem;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.65rem 0.95rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--accent-strong);
+      font-weight: 700;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 1.2rem 0 2.6rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+      background: rgba(3, 7, 18, 0.72);
+      z-index: 1200;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-window {
+      width: min(960px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .modal-title {
+      margin: 0.7rem 0 0.25rem;
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+    }
+
+    .modal-subtitle {
+      color: var(--accent-strong);
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+    }
+
+    .detail-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .detail-block {
+      padding: 1.2rem;
+    }
+
+    .detail-block h4 {
+      margin-bottom: 0.65rem;
+      font-size: 1rem;
+    }
+
+    .detail-image-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .detail-image-grid figure {
+      background: var(--surface-2);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .detail-image-grid figcaption {
+      padding: 0.8rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 1rem;
+      overflow-x: auto;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 980px) {
+      .featured-card,
+      .card-grid,
+      .qa-layout,
+      .skills-layout,
+      .contact-layout,
+      .contact-grid,
+      .detail-image-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-box {
+        padding: 2rem;
+      }
+
+      .topbar-inner {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-wrap,
+      nav ul,
+      .top-actions,
+      .hero-actions,
+      .project-actions {
+        justify-content: center;
+      }
+
+      .hero {
+        padding-top: 4rem;
+      }
+
+      .hero-box {
+        padding: 1.5rem;
+        border-radius: 20px;
+      }
+
+      .featured-card,
+      .card,
+      .list-card,
+      .table-card,
+      .contact-form,
+      .contact-panel,
+      .detail-block,
+      .modal-window {
+        padding: 1.1rem;
+      }
+
+      th,
+      td {
+        padding: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#home" class="logo">Abdul Adnan</a>
+
+      <div class="nav-wrap">
+        <ul>
+  <li><a href="#portfolio" class="nav-link active">Technical Portfolio</a></li>
+  <li><a href="#engineering" class="nav-link">Engineering &amp; QA</a></li>
+  <li><a href="#skills" class="nav-link">Certifications &amp; Skills</a></li>
+  <li><a href="#experience" class="nav-link">Work Experience</a></li>
+  <li><a href="#contact" class="nav-link">Contact</a></li>
+</ul>
+
+
+        <div class="top-actions">
+          <button id="themeToggle" class="top-button" type="button">Dark Mode</button>
+          <a href="Abdul-Adnan-CV.pdf" download class="top-button cv-button">Download CV</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-box">
+          <h1>Abdul Adnan Portfolio</h1>
+          <p>
+            With a First-Class MSc in Mechatronics and professional experience in Defense Quality Assurance,
+            I bring together engineering discipline, quality processes, data analysis, and automation to solve
+            complex operational problems with clarity and precision.
+          </p>
+          <div class="hero-actions">
+            <a href="#portfolio" class="hero-button primary">More Projects</a>
+            <a href="#contact" class="hero-button secondary">Get In Touch</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Portfolio</span>
+          <h2>Technical Portfolio</h2>
+          <p>A selection of data, automation, dashboard, and engineering work. Click any project to see the problem statement, solution steps, code, and visuals.</p>
+        </div>
+
+        <article id="featured" class="featured-card">
+          <div>
+            <div class="featured-meta" id="autoDate"></div>
+            <h3>SQL Data Cleaning and Analysis</h3>
+            <p>
+              I transformed a messy global layoffs dataset into an analysis-ready resource using SQL, data standardisation,
+              duplicate handling, null treatment, and exploratory trend analysis.
+            </p>
+            <div class="project-actions">
+              <a href="#projectGrid" class="project-button primary">More Projects</a>
+              <button class="project-button secondary project-detail-trigger" type="button" data-project="sql-analysis">View Details</button>
+            </div>
+          </div>
+          <div>
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" alt="Data analysis dashboard" />
+          </div>
+        </article>
+
+        <div id="projectGrid" class="card-grid">
+          <article class="card">
+            <span class="date">Project 1</span>
+            <h3>Automated Web Scraper: US Corporate Revenue</h3>
+            <p>Built a Python ETL workflow using BeautifulSoup and Pandas to convert unstructured HTML tables into clean CSV outputs.</p>
+            <div class="project-actions">
+              <button class="project-button primary project-detail-trigger" type="button" data-project="web-scraper">View Details</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="date">Project 2</span>
+            <h3>European Consumer Insights Dashboard</h3>
+            <p>Created an interactive Excel dashboard using Pivot Tables, Slicers, and Power Query to uncover regional sales patterns.</p>
+            <div class="project-actions">
+              <button class="project-button primary project-detail-trigger" type="button" data-project="consumer-dashboard">View Details</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="date">Project 3</span>
+            <h3>Airbnb Market Intelligence Mapping</h3>
+            <p>Developed Tableau visualisations showing pricing hotspots, density patterns, and geographic market opportunities.</p>
+            <div class="project-actions">
+              <button class="project-button primary project-detail-trigger" type="button" data-project="airbnb-mapping">View Details</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="date">Project 4</span>
+            <h3>Technical Assurance Reporting</h3>
+            <p>Produced reporting workflows that turned inspection outputs into clear, traceable summaries for review and compliance.</p>
+            <div class="project-actions">
+              <button class="project-button primary project-detail-trigger" type="button" data-project="qa-reporting">View Details</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="date">Project 5</span>
+            <h3>Operations Data Storytelling</h3>
+            <p>Combined structured analysis with concise visuals to make stakeholder reporting faster, clearer, and more actionable.</p>
+            <div class="project-actions">
+              <button class="project-button primary project-detail-trigger" type="button" data-project="data-storytelling">View Details</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="date">Project 6</span>
+            <h3>Inspection and Quality Documentation</h3>
+            <p>Supported quality-driven engineering environments with organised evidence, documentation controls, and validation structure.</p>
+            <div class="project-actions">
+              <button class="project-button primary project-detail-trigger" type="button" data-project="quality-docs">View Details</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="engineering" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Engineering</span>
+          <h2>Engineering &amp; QA</h2>
+          <p>This section highlights mechanical systems work, technical clearance, inspection discipline, and quality assurance experience.</p>
+        </div>
+
+        <div class="qa-layout">
+          <div class="list-card">
+            <h3>Core QA and Engineering Strengths</h3>
+            <ul class="qa-list">
+              <li>Defense-quality inspection and clearance workflows</li>
+              <li>Technical documentation and process reporting</li>
+              <li>Root cause investigation and issue tracking</li>
+              <li>Mechanical systems understanding and standards awareness</li>
+              <li>Cross-functional coordination between operations and engineering</li>
+            </ul>
+          </div>
+
+          <div class="list-card">
+            <h3>Professional Snapshot</h3>
+            <p>
+              Highlights from my tenure at Bharat Dynamics Limited, where I worked on high-precision quality
+              assurance and technical clearance activities for defense-grade mechanical systems under strict
+              compliance and safety expectations.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-card" style="margin-top: 1.2rem;">
+          <table>
+            <thead>
+              <tr>
+                <th>Area</th>
+                <th>What I Contributed</th>
+                <th>Impact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Inspection</td>
+                <td>Performed systematic checks and validation against technical requirements.</td>
+                <td>Improved consistency and reduced acceptance risk.</td>
+              </tr>
+              <tr>
+                <td>Documentation</td>
+                <td>Prepared technical reports and supported evidence-based quality decisions.</td>
+                <td>Created stronger traceability and audit readiness.</td>
+              </tr>
+              <tr>
+                <td>Collaboration</td>
+                <td>Worked with engineering and production teams to maintain process quality.</td>
+                <td>Helped keep workflows accurate and aligned.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Skills</span>
+      <h2>Certifications, Skills &amp; Education</h2>
+      <p>A clear view of my qualifications, technical tools, and academic background.</p>
+    </div>
+
+    <div class="skills-layout">
+      <div class="list-card">
+        <h3>Certifications</h3>
+        <ul class="skill-list">
+          <li>Google Data Analytics Certificate</li>
+          <li>SQL for Data Analysis</li>
+          <li>Quality Assurance or Compliance Certification</li>
+          <li>Six Sigma or Lean Process Certification</li>
+        </ul>
+      </div>
+
+      <div class="list-card">
+        <h3>Technical Skills</h3>
+        <ul class="skill-list">
+          <li>SQL, Python, Excel, Power Query</li>
+          <li>Tableau, Power BI, Dashboards and Reporting</li>
+          <li>Data Cleaning, ETL, Automation</li>
+          <li>Quality Assurance, Documentation, Process Improvement</li>
+          <li>Mechanical Engineering and Systems Understanding</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="table-card" style="margin-top: 1.2rem;">
+      <h3 style="margin-bottom: 1rem;">Education</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Degree</th>
+            <th>Institution</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>MSc Mechatronics and Computer Systems Engineering</strong><br>(First-Class Honours)</td>
+            <td>University of East London, UK<br><em>2023 - 2024</em></td>
+            <td>Robotics, Systems Integration, Control Engineering, and Advanced CAE.</td>
+          </tr>
+          <tr>
+            <td><strong>BEng Mechanical Engineering</strong><br>(First-Class)</td>
+            <td>Osmania University, India<br><em>2018 - 2022</em></td>
+            <td>Thermodynamics, Fluid Mechanics, Engineering Mathematics, and Manufacturing.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+	<section id="experience" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Experience</span>
+      <h2>Work Experience</h2>
+      <p>My professional experience across site operations, quality assurance, administration, and student representation.</p>
+    </div>
+
+    <div class="qa-layout">
+      <div class="list-card">
+        <h3>Concierge / Site Operations</h3>
+        <p><strong>Everon Facilites Services (EFS)</strong><br><strong>June 2025 - Present</strong></p>
+        <ul class="qa-list">
+          <li>Serve as the primary on-site liaison for Newlon Repairs, diagnosing maintenance issues accurately and raising jobs through established protocols to reduce no-access appointments.</li>
+          <li>Manage out-of-hours emergency response procedures, dispatching specialist contractors for urgent mechanical, plumbing, and electrical failures.</li>
+          <li>Oversee secure large-scale logistics, including auditing more than 2,000 keys and coordinating site access and inductions for 15 to 20 external contractors each day.</li>
+          <li>Maintain complex team inboxes and digital maintenance logs with full accuracy, ensuring compliance, reliable record-keeping, and timely follow-up.</li>
+        </ul>
+      </div>
+
+      <div class="list-card">
+        <h3>Mechanical Graduate Apprentice</h3>
+        <p><strong>Bharat Dynamics Limited (BDL)</strong><br><strong>December 2022 - August 2023</strong></p>
+        <ul class="qa-list">
+          <li>Managed more than 50 ISO 9001-compliant documents and used Excel and SQL automation to reduce reporting preparation time by 40%.</li>
+          <li>Handled relationships with more than 22 vendors to resolve operational conflicts and support smooth project coordination.</li>
+          <li>Conducted on-site technical inspections to ensure products and processes met 100% quality standards.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="list-card" style="margin-top: 1.2rem;">
+      <h3>Course Representative</h3>
+      <p><strong>University of East London</strong><br><strong>October 2023 - September 2024</strong></p>
+      <ul class="qa-list">
+        <li>Addressed and resolved the needs and queries of a cohort of 50 students in the role of course representative.</li>
+        <li>Implemented effective feedback collection methods including monthly surveys, suggestion boxes, focus groups, and 30 one-to-one meetings to understand root causes of student concerns.</li>
+        <li>Delivered presentations to university management summarising student feedback, contributing to a 50% improvement in university policies and student satisfaction.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+    <section id="contact" class="section">
+      <div class="container">
+      
+		<div class="section-header">
+            <span class="eyebrow">Contact</span>
+          <!--<h2>Get In Touch</h2>
+          <p>Have a project in mind or a role available? Send a message or reach out directly.</p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="contact-form">
+            <h3>Send a Message</h3>
+            <p>Use this form layout in your portfolio. You can later connect it to Formspree, Netlify Forms, or your backend.</p>
+
+            <form action="#" method="post">
+              <div class="fields">
+                <div class="field">
+                  <label for="name">Name</label>
+                  <input type="text" id="name" name="name" placeholder="Your name" />
+                </div>
+
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input type="email" id="email" name="email" placeholder="your.email@example.com" />
+                </div>
+
+                <div class="field">
+                  <label for="message">Message</label>
+                  <textarea id="message" name="message" rows="5" placeholder="Write your message here"></textarea>
+                </div>
+
+                <div class="field">
+                  <button type="submit" class="submit-button">Send Message</button>
+                </div>
+              </div>
+            </form>
+          </div>
+		  -->
+
+          <div class="contact-panel">
+            <h3>Contact Details</h3>
+            <p>Open to engineering, QA, and data-focused opportunities across the UK.</p>
+
+            <div class="contact-grid">
+              <div class="contact-card">
+                <h4>Location</h4>
+                <p>London, United Kingdom</p>
+              </div>
+
+              <div class="contact-card">
+                <h4>Phone</h4>
+                <p><a href="tel:+447000000000">+44 (0) 7XXX XXXXXX</a></p>
+              </div>
+
+              <div class="contact-card">
+                <h4>Email</h4>
+                <p><a href="mailto:your.email@example.com">your.email@example.com</a></p>
+              </div>
+
+              <div class="contact-card">
+                <h4>Social</h4>
+                <div class="socials">
+                  <a class="social-link" href="https://github.com/your-username" target="_blank" rel="noreferrer">GitHub</a>
+                  <a class="social-link" href="https://linkedin.com/in/your-username" target="_blank" rel="noreferrer">LinkedIn</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Abdul Adnan Portfolio. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div id="projectModal" class="modal" aria-hidden="true">
+    <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="modalClose" class="modal-close" type="button" aria-label="Close project details">X</button>
+      <h3 id="modalTitle" class="modal-title"></h3>
+      <p id="modalSubtitle" class="modal-subtitle"></p>
+      <div id="modalContent" class="detail-grid"></div>
+    </div>
+  </div>
+
+  <script>
+    const autoDate = document.getElementById("autoDate");
+    const navLinks = document.querySelectorAll(".nav-link");
+    const sections = document.querySelectorAll("section[id]");
+    const themeToggle = document.getElementById("themeToggle");
+    const body = document.body;
+    const modal = document.getElementById("projectModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSubtitle = document.getElementById("modalSubtitle");
+    const modalContent = document.getElementById("modalContent");
+    const modalClose = document.getElementById("modalClose");
+    const detailTriggers = document.querySelectorAll(".project-detail-trigger");
+
+    const projectDetails = {
+      "sql-analysis": {
+        title: "SQL Data Cleaning and Analysis",
+        subtitle: "Global layoffs data transformation and trend analysis",
+        problem: "The raw layoffs dataset had inconsistent company names, blank values, duplicate rows, and date formatting issues. It could not be trusted for analysis in its original form.",
+        steps: [
+          "Created a staging table so the original dataset remained untouched.",
+          "Standardised text values such as company names, industry labels, and country formats.",
+          "Converted date strings into a proper SQL date type for time-based analysis.",
+          "Identified duplicates with window functions and removed repeated records safely.",
+          "Handled null and blank values to improve reporting quality.",
+          "Ran exploratory queries to identify layoff trends by year, country, and industry."
+        ],
+        code: `WITH duplicate_cte AS (
+  SELECT *,
+         ROW_NUMBER() OVER(
+           PARTITION BY company, location, industry, total_laid_off, percentage_laid_off, date
+           ORDER BY company
+         ) AS row_num
+  FROM layoffs_staging
+)
+DELETE
+FROM duplicate_cte
+WHERE row_num > 1;
+
+UPDATE layoffs_staging
+SET company = TRIM(company),
+    industry = TRIM(industry);
+
+SELECT YEAR(date) AS layoff_year, SUM(total_laid_off) AS total_layoffs
+FROM layoffs_staging
+GROUP BY YEAR(date)
+ORDER BY layoff_year;`,
+        images: [
+          {
+            src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+            caption: "Dashboard-style summary used to present the cleaned dataset and final analysis."
+          },
+          {
+            src: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80",
+            caption: "Exploration workflow showing how raw rows were turned into structured insight."
+          }
+        ]
+      },
+      "web-scraper": {
+        title: "Automated Web Scraper: US Corporate Revenue",
+        subtitle: "Python ETL pipeline for structured revenue extraction",
+        problem: "The source information existed in HTML tables and manual copying was slow, inconsistent, and error-prone.",
+        steps: [
+          "Requested the target page and parsed the HTML with BeautifulSoup.",
+          "Located the correct revenue table by inspecting class names and table structure.",
+          "Looped through rows to extract company names, revenue figures, and ranking details.",
+          "Cleaned strings and converted values into a tabular structure with Pandas.",
+          "Exported the final dataset to CSV for repeatable downstream use."
+        ],
+        code: `import requests
+import pandas as pd
+from bs4 import BeautifulSoup
+
+response = requests.get(url)
+soup = BeautifulSoup(response.text, "html.parser")
+table = soup.find("table", {"class": "wikitable"})
+
+rows = []
+for tr in table.find_all("tr")[1:]:
+    cells = [td.get_text(strip=True) for td in tr.find_all(["td", "th"])]
+    if cells:
+        rows.append(cells)
+
+df = pd.DataFrame(rows, columns=["Rank", "Company", "Revenue"])
+df.to_csv("corporate_revenue.csv", index=False)`,
+        images: [
+          {
+            src: "https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&w=1200&q=80",
+            caption: "Example of web data extraction moving from raw HTML to a usable dataset."
+          },
+          {
+            src: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+            caption: "Reporting output prepared from the scraped and cleaned revenue data."
+          }
+        ]
+      },
+      "consumer-dashboard": {
+        title: "European Consumer Insights Dashboard",
+        subtitle: "Excel dashboard for sales and demographic analysis",
+        problem: "The business had large tables of sales records but no fast way to compare regions, customer segments, or product outcomes.",
+        steps: [
+          "Imported source files into Excel and cleaned them with Power Query.",
+          "Normalised date, category, and geography fields for consistency.",
+          "Built Pivot Tables to aggregate sales and customer segments.",
+          "Added slicers and charts so users could filter by region, age group, and product line.",
+          "Designed a dashboard layout focused on quick comparison and repeated decision-making."
+        ],
+        code: `# Process outline
+1. Load CSV files into Power Query
+2. Remove blanks and fix data types
+3. Create Pivot Tables for revenue and unit sales
+4. Add slicers for region, product, and customer segment
+5. Build charts and KPI cards on dashboard sheet`,
+        images: [
+          {
+            src: "https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=1200&q=80",
+            caption: "Interactive dashboard layout used to compare regions and customer groups."
+          },
+          {
+            src: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80",
+            caption: "Excel-based analysis structure with KPIs, charts, and filtering tools."
+          }
+        ]
+      },
+      "airbnb-mapping": {
+        title: "Airbnb Market Intelligence Mapping",
+        subtitle: "Geospatial Tableau exploration of pricing and density",
+        problem: "Listing data contained location and pricing information, but trends were hard to see without a geographic view.",
+        steps: [
+          "Prepared listing data and verified latitude, longitude, and pricing fields.",
+          "Imported the dataset into Tableau and assigned geographic roles.",
+          "Built a map layer to show listing density across neighborhoods.",
+          "Applied color and size encodings to highlight price and market concentration.",
+          "Added filters for room type, availability, and price band for easier comparison."
+        ],
+        code: `// Tableau calculation example
+IF [Price] > 200 THEN "Premium"
+ELSEIF [Price] > 100 THEN "Mid-Market"
+ELSE "Budget"
+END`,
+        images: [
+          {
+            src: "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80",
+            caption: "Map-driven analysis used to show market concentration by location."
+          },
+          {
+            src: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80",
+            caption: "Price segmentation and density overlays for better decision support."
+          }
+        ]
+      },
+      "qa-reporting": {
+        title: "Technical Assurance Reporting",
+        subtitle: "Structured reporting for inspection and compliance reviews",
+        problem: "Inspection findings were available, but decision-makers needed a cleaner way to review status, evidence, and follow-up actions.",
+        steps: [
+          "Defined a repeatable reporting format with issue status, evidence reference, and action owner.",
+          "Grouped observations into inspection categories to improve readability.",
+          "Summarised outcomes into concise dashboards and handover-ready tables.",
+          "Linked findings back to supporting records for traceability."
+        ],
+        code: `Report Template
+- Inspection ID
+- Component / Assembly
+- Requirement Reference
+- Finding Summary
+- Status
+- Corrective Action
+- Evidence Location
+- Reviewer Sign-off`,
+        images: [
+          {
+            src: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80",
+            caption: "Formal reporting format designed for review meetings and audit readiness."
+          },
+          {
+            src: "https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1200&q=80",
+            caption: "Structured documentation approach for quality findings and action tracking."
+          }
+        ]
+      },
+      "data-storytelling": {
+        title: "Operations Data Storytelling",
+        subtitle: "Turning analysis into clear stakeholder communication",
+        problem: "Teams had access to raw numbers, but important patterns were not easy to communicate during decision meetings.",
+        steps: [
+          "Selected the most decision-relevant metrics from the source data.",
+          "Reduced clutter by focusing each chart on one specific question.",
+          "Used concise annotations and layout hierarchy to guide the reader.",
+          "Combined visuals with short narrative takeaways for action-oriented reporting."
+        ],
+        code: `Storytelling Structure
+1. Define the business question
+2. Select the supporting metric
+3. Visualise the trend clearly
+4. Add one takeaway sentence
+5. Close with the recommended action`,
+        images: [
+          {
+            src: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
+            caption: "Analytical outputs translated into practical reporting for stakeholders."
+          },
+          {
+            src: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80",
+            caption: "Presentation-ready visual summaries designed around business decisions."
+          }
+        ]
+      },
+      "quality-docs": {
+        title: "Inspection and Quality Documentation",
+        subtitle: "Document control and evidence structure for engineering quality",
+        problem: "Engineering quality work depends on accurate records, but inconsistent document structure can slow reviews and create avoidable risk.",
+        steps: [
+          "Defined a clear folder and naming convention for evidence and reports.",
+          "Separated source records, reviewed outputs, and approved documents.",
+          "Created checklist-based templates to make validation more consistent.",
+          "Improved traceability between inspection activity and final approval evidence."
+        ],
+        code: `Document Structure
+/inspection-records
+/review-summaries
+/evidence-attachments
+/approved-reports
+
+Naming Pattern:
+PROJECT_COMPONENT_DOC-TYPE_REVISION_DATE`,
+        images: [
+          {
+            src: "https://images.unsplash.com/photo-1516321310764-8d45d9f1d8b6?auto=format&fit=crop&w=1200&q=80",
+            caption: "Structured documentation approach supporting technical review and approval."
+          },
+          {
+            src: "https://images.unsplash.com/photo-1586282391129-76a6df230234?auto=format&fit=crop&w=1200&q=80",
+            caption: "Process-focused evidence management for quality-led engineering environments."
+          }
+        ]
+      }
+    };
+
+    if (autoDate) {
+      const now = new Date();
+      autoDate.textContent = now.toLocaleDateString("en-GB", {
+        month: "long",
+        year: "numeric"
+      });
+    }
+
+    function setActiveLink() {
+      let current = "portfolio";
+
+      sections.forEach((section) => {
+        const top = window.scrollY;
+        const offset = section.offsetTop - 140;
+        const height = section.offsetHeight;
+
+        if (top >= offset && top < offset + height) {
+          current = section.getAttribute("id");
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+          link.classList.add("active");
+        }
+      });
+    }
+
+    function updateThemeButton() {
+      themeToggle.textContent = body.classList.contains("dark-mode") ? "Light Mode" : "Dark Mode";
+    }
+
+    function loadTheme() {
+      const savedTheme = localStorage.getItem("portfolio-theme");
+      if (savedTheme === "dark") {
+        body.classList.add("dark-mode");
+      }
+      updateThemeButton();
+    }
+
+    function renderProjectDetails(project) {
+      modalTitle.textContent = project.title;
+      modalSubtitle.textContent = project.subtitle;
+
+      const stepsList = project.steps.map((step) => `<li>${step}</li>`).join("");
+
+      const imageGrid = project.images.map((image) => `
+        <figure>
+          <img src="${image.src}" alt="${project.title} visual" />
+          <figcaption>${image.caption}</figcaption>
+        </figure>
+      `).join("");
+
+      modalContent.innerHTML = `
+        <section class="detail-block">
+          <h4>Problem Statement</h4>
+          <p>${project.problem}</p>
+        </section>
+        <section class="detail-block">
+          <h4>Step-by-Step Solution</h4>
+          <ol class="detail-list">${stepsList}</ol>
+        </section>
+        <section class="detail-block">
+          <h4>Code / Workflow Example</h4>
+          <pre class="code-block"><code>${project.code.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</code></pre>
+        </section>
+        <section class="detail-block">
+          <h4>Project Images</h4>
+          <div class="detail-image-grid">${imageGrid}</div>
+        </section>
+      `;
+    }
+
+    function openModal(projectKey) {
+      const project = projectDetails[projectKey];
+      if (!project) return;
+      renderProjectDetails(project);
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    themeToggle.addEventListener("click", () => {
+      body.classList.toggle("dark-mode");
+      localStorage.setItem("portfolio-theme", body.classList.contains("dark-mode") ? "dark" : "light");
+      updateThemeButton();
+    });
+
+    detailTriggers.forEach((button) => {
+      button.addEventListener("click", () => {
+        openModal(button.dataset.project);
+      });
+    });
+
+    modalClose.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modal.classList.contains("open")) {
+        closeModal();
+      }
+    });
+
+    window.addEventListener("scroll", setActiveLink);
+    window.addEventListener("load", () => {
+      setActiveLink();
+      loadTheme();
+    });
+  </script>
+</body>
+</html>
